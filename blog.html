@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog - Izabel Monteiro</title>
+  <meta name="description" content="Leia as novidades, artigos e postagens do blog de Izabel Monteiro sobre arte e cultura." />
+  <link rel="icon" href="img/favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header com o menu superior -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html">
+        <img src="img/logo.png" alt="Logo Izabel Monteiro" height="56" />
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav__menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="exposicoes.html">Exposições</a></li>
+          <li><a href="monotipias.html">Monotipias</a></li>
+          <li class="has-sub">
+  <button class="sub__toggle" aria-expanded="false">Catálogo</button>
+  <ul class="sub">
+     <li><a href="produtos.html">Produtos</a></li>
+    <li><a href="combos.html">Combos</a></li>
+    <li><a href="esculturas.html">Esculturas</a></li>
+    <li><a href="camisetas.html">Camisetas</a></li>
+    <li><a href="produtosemcouro.html">Produtos em Couro</a></li>
+    <li><a href="fineart.html">Fine Art</a></li>
+    <li><a href="livros.html">Livros</a></li>
+  </ul>
+          <li><a href="sobre.html">Sobre</a></li>
+          
+        </ul>
+      </nav>
+
+      <!-- Ícones de pesquisa e carrinho à direita -->
+      <div class="actions">
+        <button id="searchBtn" class="icon" aria-label="Abrir busca" title="Buscar">🔎</button>
+        <a class="icon" href="#carrinho" aria-label="Carrinho" title="Carrinho">🛒</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Corpo principal da página -->
+  <main class="container" id="blog">
+    <header class="section__head">
+      <h2>Blog</h2>
+      <p>Acompanhe as novidades, postagens e artigos sobre a arte de Izabel Monteiro.</p>
+    </header>
+
+    <!-- Artigo 1 -->
+    <article class="card">
+      <div class="card__media">
+        <img src="img/artigo1.jpg" alt="Artigo 1" />
+      </div>
+      <div class="card__body">
+        <h3 class="card__title">A Arte da Xilogravura: Um Olhar Profundo</h3>
+        <p class="card__desc">Entenda o processo e a beleza da xilogravura, uma das técnicas mais antigas e preciosas da arte. Neste artigo, exploramos como Izabel Monteiro utiliza esta técnica para criar obras únicas e impactantes.</p>
+        <a class="btn" href="#">Ler mais</a>
+      </div>
+    </article>
+
+    <!-- Artigo 2 -->
+    <article class="card">
+      <div class="card__media">
+        <img src="img/artigo2.jpg" alt="Artigo 2" />
+      </div>
+      <div class="card__body">
+        <h3 class="card__title">Como a Arte Transforma o Cotidiano</h3>
+        <p class="card__desc">A arte de Izabel Monteiro pode transformar o ambiente e proporcionar um olhar mais sensível sobre o mundo. Neste artigo, discutimos o impacto das obras de arte no nosso dia a dia e como elas nos conectam com a beleza ao nosso redor.</p>
+        <a class="btn" href="#">Ler mais</a>
+      </div>
+    </article>
+
+    <!-- Artigo 3 -->
+    <article class="card">
+      <div class="card__media">
+        <img src="img/artigo3.jpg" alt="Artigo 3" />
+      </div>
+      <div class="card__body">
+        <h3 class="card__title">A Jornada Criativa: Da Ideia à Obra</h3>
+        <p class="card__desc">Conheça a jornada criativa de Izabel Monteiro e como ela transforma suas inspirações em obras de arte. Neste artigo, ela compartilha um pouco do processo por trás de suas criações e a importância de seguir a intuição artística.</p>
+        <a class="btn" href="#">Ler mais</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Botão de Voltar -->
+<a href="javascript:history.back()" class="btn btn--back" title="Voltar">
+  ← Voltar
+</a>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img src="img/logo.png" alt="Logo Izabel Monteiro" class="footer__logo" />
+        <p>Arte autoral produzida no Brasil. Envio com rastreio e certificado.</p>
+      </div>
+
+      <div>
+        <h4>Atendimento</h4>
+        <ul>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+          <li><a href="#trocas">Trocas & devoluções</a></li>
+          <li><a href="#envios">Envios & prazos</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:contato@izabelmonteiro.com">contato@izabelmonteiro.com</a></li>
+          <li><a href="https://wa.me/5591999999999" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li>João Pessoa • Paraíba • Brasil</li>
+        </ul>
+      </div>
+
+      
+
+    <div class="footer__bottom">© <span id="year"></span> Izabel Monteiro — todos os direitos reservados</div>
+  </footer>
+
+</body>
+</html>

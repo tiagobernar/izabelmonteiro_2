@@ -1,0 +1,29 @@
+[
+  {
+    "titulo": "Xilogravura — Jardim Noturno",
+    "descricao": "Edição limitada, papel algodão 300 g/m², 29x42 cm.",
+    "preco": 250.0,
+    "imagem": "img/obra-1.jpg",
+    "link": "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=SUA_PREF_1",
+    "categoria": "gravura",
+    "ordem": 3
+  },
+  {
+    "titulo": "Original — Horizonte em Chuva",
+    "descricao": "Óleo sobre tela, 40x50 cm, peça única.",
+    "preco": 1800.0,
+    "imagem": "img/obra-2.jpg",
+    "link": "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=SUA_PREF_2",
+    "categoria": "original",
+    "ordem": 5
+  },
+  {
+    "titulo": "Xilogravura — Sol e Mar",
+    "descricao": "Tiragem limitada, 30x40 cm.",
+    "preco": 320.0,
+    "imagem": "img/obra-3.jpg",
+    "link": "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=SUA_PREF_3",
+    "categoria": "gravura",
+    "ordem": 4
+  }
+]

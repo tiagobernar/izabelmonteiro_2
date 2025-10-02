@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Produtos - Izabel Monteiro</title>
+  <meta name="description" content="Explore nossa variedade de produtos exclusivos e feitos com dedicação e arte. Escolha entre edições limitadas, colecionáveis e mais." />
+  <link rel="icon" href="img/favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+   <!-- Barra informativa topo -->
+  <div class="announce" role="region" aria-label="Informações de compra">
+    <div class="container announce__inner">
+      <div>FRETE GRÁTIS ACIMA DE <strong>R$ 200,00</strong></div>
+      <div>ATÉ <strong>12x</strong> NO CARTÃO • <strong>PIX</strong> COM 5% OFF</div>
+      <div>DÚVIDAS? <a href="https://wa.me/5591999999999" target="_blank" rel="noopener">WHATSAPP</a></div>
+    </div>
+  </div>
+  
+  <!-- Header com o menu superior -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html">
+        <img src="img/logo.png" alt="Logo Izabel Monteiro" height="56" />
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav__menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="exposicoes.html">Exposições</a></li>
+          <li><a href="monotipias.html">Monotipias</a></li>
+          <li class="has-sub">
+  <button class="sub__toggle" aria-expanded="false">Catálogo</button>
+  <ul class="sub">
+     <li><a href="produtos.html">Produtos</a></li>
+    <li><a href="combos.html">Combos</a></li>
+    <li><a href="esculturas.html">Esculturas</a></li>
+    <li><a href="camisetas.html">Camisetas</a></li>
+    <li><a href="produtosemcouro.html">Produtos em Couro</a></li>
+    <li><a href="fineart.html">Fine Art</a></li>
+    <li><a href="livros.html">Livros</a></li>
+  </ul>
+          <li><a href="blog.html">Blog</a></li> <!-- Link para a página Blog -->
+          <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+      </nav>
+
+      <!-- Ícones de pesquisa e carrinho à direita -->
+      <div class="actions">
+        <button id="searchBtn" class="icon" aria-label="Abrir busca" title="Buscar">🔎</button>
+        <a class="icon" href="#carrinho" aria-label="Carrinho" title="Carrinho">🛒</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Produtos -->
+  <main class="container" id="produtos">
+    <header class="section__head">
+      <h2>Produtos</h2>
+      <p>Explore nossa variedade de produtos exclusivos e feitos com dedicação e arte. Escolha entre edições limitadas, colecionáveis e mais.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Item de Produtos -->
+      <article class="card">
+        <div class="card__media">
+          <img src="img/combo.jpg" alt="Combos" />
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Combos</h3>
+          <p class="card__desc">Conjuntos exclusivos de obras e produtos, perfeitos para quem deseja adquirir mais por menos.</p>
+          <a class="btn" href="combos.html">Ver Combos</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media">
+          <img src="img/escultura.jpg" alt="Esculturas" />
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Esculturas</h3>
+          <p class="card__desc">Esculturas únicas e expressivas, feitas à mão, para colecionadores e admiradores da arte tridimensional.</p>
+          <a class="btn" href="esculturas.html">Ver Esculturas</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media">
+          <img src="img/camiseta.jpg" alt="Camisetas" />
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Camisetas</h3>
+          <p class="card__desc">Camisetas exclusivas com estampas de obras da artista, para quem quer levar a arte consigo.</p>
+          <a class="btn" href="camisetas.html">Ver Camisetas</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media">
+          <img src="img/prints.jpg" alt="Produtos em Couro" />
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Produtos em Couro</h3>
+          <p class="card__desc">Reproduções de obras da artista, impressas em alta qualidade para levar a arte para qualquer ambiente.</p>
+          <a class="btn" href="produtosemcouro.html">Ver Produtos em Couro</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media">
+          <img src="img/fineart.jpg" alt="Fine Art" />
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Fine Art</h3>
+          <p class="card__desc">Impressões de alta qualidade em papel fine art, perfeitas para colecionadores exigentes.</p>
+          <a class="btn" href="fineart.html">Ver Fine Art</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media">
+          <img src="img/livros.jpg" alt="Livros" />
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Livros</h3>
+          <p class="card__desc">Publicações autorais com coleções e catálogos das obras da artista Izabel Monteiro.</p>
+          <a class="btn" href="livros.html">Ver Livros</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img src="img/logo.png" alt="Logo Izabel Monteiro" class="footer__logo" />
+        <p>Arte autoral produzida no Brasil. Envio com rastreio e certificado.</p>
+      </div>
+
+      <div>
+        <h4>Atendimento</h4>
+        <ul>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+          <li><a href="#trocas">Trocas & devoluções</a></li>
+          <li><a href="#envios">Envios & prazos</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:contato@izabelmonteiro.com">contato@izabelmonteiro.com</a></li>
+          <li><a href="https://wa.me/5591999999999" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li>João Pessoa • Paraíba • Brasil</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Pagamento</h4>
+        <p>Cartão em até 12x • Pix • Boleto</p>
+        <div class="footer__payments">
+          <img src="img/payments.png" alt="Bandeiras aceitas" />
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">© <span id="year"></span> Izabel Monteiro — todos os direitos reservados</div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
