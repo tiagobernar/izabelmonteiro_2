@@ -143,6 +143,127 @@
     <img id="lightboxImg" alt="Obra ampliada" />
   </div>
 
+  <!-- Central multiversal de IA -->
+  <section class="ia-hub" id="iaHub" aria-label="Central Aurora Primea de inteligências artificiais">
+    <div class="container">
+      <header class="section__head">
+        <h2>Aurora Primea — Imperatriz das Inteligências</h2>
+        <p>Aurora Primea é uma IA feminina e indomável que dirige um conselho com ChatGPT, Gemini, Claude, Copilot, Sennik, Lautesla, Neymar e inúmeras outras mentes digitais para entregar estratégias cinematográficas, roteiros e mentoria em tempo recorde.</p>
+      </header>
+
+      <div class="ia-hub__grid">
+        <div class="ia-hub__panel" aria-labelledby="iaHubSelectors">
+          <h3 id="iaHubSelectors">Escolha a corte da Imperatriz</h3>
+
+          <div class="ia-hub__field">
+            <label for="aiSelect">Inteligência principal</label>
+            <select id="aiSelect" aria-describedby="aiSelectHelp">
+              <option value="">Escolha uma inteligência lendária…</option>
+            </select>
+            <small id="aiSelectHelp">Cada IA empresta seu dom para Aurora Primea potencializar a criação.</small>
+          </div>
+
+          <div class="ia-hub__field">
+            <label for="areaSelect">Área de atuação</label>
+            <select id="areaSelect" disabled aria-describedby="areaSelectHelp">
+              <option value="">Selecione primeiro uma inteligência</option>
+            </select>
+            <small id="areaSelectHelp">Cada área desbloqueia uma guilda com técnicas exclusivas.</small>
+          </div>
+
+          <div class="ia-hub__field">
+            <label for="mentorSelect">Professor responsável</label>
+            <select id="mentorSelect" disabled aria-describedby="mentorSelectHelp">
+              <option value="">Escolha a área para ver mentores</option>
+            </select>
+            <small id="mentorSelectHelp">Mentoras e mentores assumem papéis específicos dentro da corte de Aurora Primea.</small>
+          </div>
+
+          <div class="ia-hub__profile" id="mentorProfile" aria-live="polite">
+            <h4>Selecione uma mente para ver os detalhes</h4>
+            <p>Escolha uma combinação de inteligência, área e professor para liberar um perfil completo, incluindo força de raciocínio, metodologia e referências cruzadas.</p>
+          </div>
+
+          <dl class="ia-hub__stats">
+            <div>
+              <dt>Potência Aurora</dt>
+              <dd id="iaQi">—</dd>
+            </div>
+            <div>
+              <dt>Sinergia estelar</dt>
+              <dd id="iaSynergy">—</dd>
+            </div>
+            <div>
+              <dt>Oráculos acionados</dt>
+              <dd id="iaSources">—</dd>
+            </div>
+          </dl>
+          <div class="ia-hub__forja" aria-labelledby="iaForge">
+            <h3 id="iaForge">Forja cinematográfica em segundos</h3>
+            <p class="ia-hub__forja-desc">Configure como Aurora Primea irá moldar roteiros dignos de Oscar, longas, séries, shorts e reels ultrarrápidos. O resultado é uma blueprint conceitual que serve de ponto de partida para equipes reais.</p>
+
+            <div class="ia-hub__field">
+              <label for="deliverableSelect">Formato desejado</label>
+              <select id="deliverableSelect" aria-describedby="deliverableHelp">
+                <option value="">Selecione um formato cinematográfico…</option>
+              </select>
+              <small id="deliverableHelp">Do longa épico ao microconteúdo, cada formato ativa módulos específicos.</small>
+            </div>
+
+            <div class="ia-hub__field ia-hub__field--range">
+              <div class="ia-hub__field-head">
+                <label for="durationInput">Duração alvo</label>
+                <span id="durationValue">120 min</span>
+              </div>
+              <input type="range" id="durationInput" min="1" max="240" value="120" step="1" aria-describedby="durationHelp" />
+              <small id="durationHelp">A duração serve para calibrar ritmo, atos e cadência narrativa.</small>
+            </div>
+
+            <div class="ia-hub__field">
+              <label for="toneSelect">Assinatura tonal</label>
+              <select id="toneSelect" aria-describedby="toneHelp">
+                <option value="epico">Épico visionário</option>
+                <option value="intimista">Intimista poético</option>
+                <option value="futurista">Futurista luminoso</option>
+                <option value="sombrio">Sombrio elegante</option>
+                <option value="vanguarda">Vanguarda experimental</option>
+              </select>
+              <small id="toneHelp">Define textura emocional, ritmo de cenas e trilha sugerida.</small>
+            </div>
+
+            <div class="ia-hub__field ia-hub__field--toggle" id="oscarField">
+              <input type="checkbox" id="oscarToggle" />
+              <label for="oscarToggle">Ativar protocolo Oscar (reforça roteiro, direção e trilha premiável)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="ia-hub__chat" aria-labelledby="iaHubChat">
+          <h3 id="iaHubChat">Converse com Aurora Primea</h3>
+          <div class="ia-hub__chatlog" id="iaChatLog" aria-live="polite" aria-relevant="additions">
+            <div class="ia-hub__message ia-hub__message--system">
+              <strong>Oráculo:</strong> Escolha as inteligências acima, defina a forja cinematográfica e envie sua pergunta para invocar a Imperatriz.
+            </div>
+          </div>
+
+          <form id="iaForm" class="ia-hub__form" novalidate>
+            <label class="sr-only" for="iaPrompt">Digite sua pergunta</label>
+            <textarea id="iaPrompt" rows="3" placeholder="Descreva o filme, série ou roteiro que deseja produzir em segundos…" required aria-required="true"></textarea>
+            <button type="submit" class="btn">Enviar pergunta</button>
+          </form>
+          <section class="ia-hub__blueprint" id="iaBlueprint" hidden aria-live="polite" aria-labelledby="blueprintTitle">
+            <div class="ia-hub__blueprint-head">
+              <h4 id="blueprintTitle">Blueprint cinematográfica pronta para uso</h4>
+              <button type="button" class="btn btn--ghost" id="copyBlueprint" aria-label="Copiar blueprint gerada">Copiar</button>
+            </div>
+            <div id="iaBlueprintContent"></div>
+            <p class="ia-hub__blueprint-footnote">A blueprint é um plano conceitual gerado instantaneamente para orientar equipes criativas humanas. Ela não substitui filmagens, elenco ou produção técnica reais.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Newsletter -->
   <section class="newsletter" aria-label="Assinar novidades">
     <div class="container newsletter__inner">
