@@ -143,6 +143,81 @@
     <img id="lightboxImg" alt="Obra ampliada" />
   </div>
 
+  <!-- Central multiversal de IA -->
+  <section class="ia-hub" id="iaHub" aria-label="Central multiversal de inteligências artificiais">
+    <div class="container">
+      <header class="section__head">
+        <h2>Constelação de Inteligências</h2>
+        <p>Combine o melhor de ChatGPT, Gemini, Claude, Copilot, Sennik, Lautesla, Neymar e muitas outras mentes digitais em uma única orquestra de conhecimento.</p>
+      </header>
+
+      <div class="ia-hub__grid">
+        <div class="ia-hub__panel" aria-labelledby="iaHubSelectors">
+          <h3 id="iaHubSelectors">Monte o coletivo perfeito</h3>
+
+          <div class="ia-hub__field">
+            <label for="aiSelect">Inteligência principal</label>
+            <select id="aiSelect" aria-describedby="aiSelectHelp">
+              <option value="">Escolha uma inteligência lendária…</option>
+            </select>
+            <small id="aiSelectHelp">Cada IA traz seus pontos fortes para o coletivo.</small>
+          </div>
+
+          <div class="ia-hub__field">
+            <label for="areaSelect">Área de atuação</label>
+            <select id="areaSelect" disabled aria-describedby="areaSelectHelp">
+              <option value="">Selecione primeiro uma inteligência</option>
+            </select>
+            <small id="areaSelectHelp">Conhecimento estruturado por disciplinas e guildas temáticas.</small>
+          </div>
+
+          <div class="ia-hub__field">
+            <label for="mentorSelect">Professor responsável</label>
+            <select id="mentorSelect" disabled aria-describedby="mentorSelectHelp">
+              <option value="">Escolha a área para ver mentores</option>
+            </select>
+            <small id="mentorSelectHelp">Cada mentor tem estilo próprio, gênero e superpoder cognitivo.</small>
+          </div>
+
+          <div class="ia-hub__profile" id="mentorProfile" aria-live="polite">
+            <h4>Selecione uma mente para ver os detalhes</h4>
+            <p>Escolha uma combinação de inteligência, área e professor para liberar um perfil completo, incluindo força de raciocínio, metodologia e referências cruzadas.</p>
+          </div>
+
+          <dl class="ia-hub__stats">
+            <div>
+              <dt>QI colaborativo</dt>
+              <dd id="iaQi">—</dd>
+            </div>
+            <div>
+              <dt>Sinergia multidisciplinar</dt>
+              <dd id="iaSynergy">—</dd>
+            </div>
+            <div>
+              <dt>Fontes consultadas</dt>
+              <dd id="iaSources">—</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="ia-hub__chat" aria-labelledby="iaHubChat">
+          <h3 id="iaHubChat">Converse com o consórcio</h3>
+          <div class="ia-hub__chatlog" id="iaChatLog" aria-live="polite" aria-relevant="additions">
+            <div class="ia-hub__message ia-hub__message--system">
+              <strong>Oráculo:</strong> Escolha as inteligências acima e envie sua pergunta para ativar a orquestra cognitiva.
+            </div>
+          </div>
+
+          <form id="iaForm" class="ia-hub__form" novalidate>
+            <label class="sr-only" for="iaPrompt">Digite sua pergunta</label>
+            <textarea id="iaPrompt" rows="3" placeholder="Pergunte sobre arte, ciência, esportes, inovação, filosofia…" required aria-required="true"></textarea>
+            <button type="submit" class="btn">Enviar pergunta</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Newsletter -->
   <section class="newsletter" aria-label="Assinar novidades">
     <div class="container newsletter__inner">
