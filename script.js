@@ -485,10 +485,201 @@ const iaSources = document.getElementById('iaSources');
 const iaChatLog = document.getElementById('iaChatLog');
 const iaForm = document.getElementById('iaForm');
 const iaPrompt = document.getElementById('iaPrompt');
+const deliverableSelect = document.getElementById('deliverableSelect');
+const durationInput = document.getElementById('durationInput');
+const durationValue = document.getElementById('durationValue');
+const toneSelect = document.getElementById('toneSelect');
+const oscarToggle = document.getElementById('oscarToggle');
+const iaBlueprint = document.getElementById('iaBlueprint');
+const iaBlueprintContent = document.getElementById('iaBlueprintContent');
+const copyBlueprintBtn = document.getElementById('copyBlueprint');
 
-if (aiSelect && areaSelect && mentorSelect && mentorProfile && iaQi && iaSynergy && iaSources && iaChatLog && iaForm && iaPrompt) {
+if (
+  aiSelect &&
+  areaSelect &&
+  mentorSelect &&
+  mentorProfile &&
+  iaQi &&
+  iaSynergy &&
+  iaSources &&
+  iaChatLog &&
+  iaForm &&
+  iaPrompt &&
+  deliverableSelect &&
+  durationInput &&
+  durationValue &&
+  toneSelect &&
+  oscarToggle &&
+  iaBlueprint &&
+  iaBlueprintContent &&
+  copyBlueprintBtn
+) {
   const sessions = new Map();
   let currentSessionKey = null;
+  const AURORA_NAME = 'Aurora Primea';
+  const IMPERIAL_TITLE = 'Imperatriz das Inteligências';
+  const DELIVERABLE_PRESETS = {
+    longa: {
+      label: 'Longa-metragem estelar',
+      description: 'Projeto cinematográfico completo para salas premium e festivais internacionais.',
+      defaultDuration: 130,
+      structure: [
+        'Ato I — Incandescência da protagonista e gatilho emocional',
+        'Ato II — Escalada de conflitos com reviravoltas estratégicas',
+        'Ato III — Clímax apoteótico seguido de epílogo transformador'
+      ],
+      setPieces: [
+        'Cena de abertura monumental com assinatura visual inesquecível',
+        'Virada central que reposiciona a missão da heroína',
+        'Sequência clímax com coreografia cinematográfica',
+        'Epílogo que reverbera legado e deixa espaço para franquias'
+      ],
+      departments: [
+        'Direção de fotografia panorâmica',
+        'Design de produção escultórico',
+        'Trilha sinfônica original',
+        'Coordenação de elenco com protagonismo feminino'
+      ],
+      awards: [
+        'Melhor Roteiro Original',
+        'Melhor Direção',
+        'Melhor Direção de Arte',
+        'Melhor Trilha Sonora'
+      ]
+    },
+    serie: {
+      label: 'Série premium — episódio piloto',
+      description: 'Primeiro episódio de alto impacto para streaming global.',
+      defaultDuration: 52,
+      structure: [
+        'Framing inicial que apresenta universo e conflito macro',
+        'Bloco de desenvolvimento com linhas narrativas paralelas',
+        'Gancho final que garante binge imediato'
+      ],
+      setPieces: [
+        'Sequência de créditos com identidade sonora própria',
+        'Cena emocional que revela a vulnerabilidade da protagonista',
+        'Cliffhanger com promessa de expansão multitemporada'
+      ],
+      departments: [
+        'Sala de roteiristas com mapa de temporada',
+        'Direção de arte seriada e modular',
+        'Edição dinâmica com ritmo episódico',
+        'Equipe de continuidade e bible visual'
+      ],
+      awards: [
+        'Melhor Série Dramática',
+        'Melhor Atuação Feminina',
+        'Melhor Edição em Série'
+      ]
+    },
+    documentario: {
+      label: 'Documentário manifesto',
+      description: 'Narrativa factual com linguagem poética e investigação profunda.',
+      defaultDuration: 95,
+      structure: [
+        'Imersão inicial com depoimento icônico',
+        'Corpo investigativo com dados e contrapontos',
+        'Desfecho propositivo com chamada à ação'
+      ],
+      setPieces: [
+        'Entrevista-chave com iluminação dramática',
+        'Sequência de arquivo restaurado e colorido',
+        'Montagem de dados com gráficos cinemáticos',
+        'Encerramento com performance poética ou musical'
+      ],
+      departments: [
+        'Pesquisa jornalística expandida',
+        'Motion graphics informativos',
+        'Captação de som direto imersiva',
+        'Pós-produção com correção de cor estilizada'
+      ],
+      awards: [
+        'Melhor Documentário',
+        'Melhor Montagem Documental',
+        'Prêmio de Impacto Social'
+      ]
+    },
+    curta: {
+      label: 'Curta-metragem premiável',
+      description: 'Obra concisa para festivais de curta duração e vitrines autorais.',
+      defaultDuration: 18,
+      structure: [
+        'Set-up imediato com protagonista magnética',
+        'Ponto de virada que condensa conflito',
+        'Final arrebatador com assinatura poética'
+      ],
+      setPieces: [
+        'Cena simbólica com estética ousada',
+        'Momento de silêncio coreografado',
+        'Clímax sensorial com impacto emocional'
+      ],
+      departments: [
+        'Direção enxuta e precisa',
+        'Edição experimental',
+        'Trilha minimalista com texturas orgânicas'
+      ],
+      awards: [
+        'Melhor Curta',
+        'Melhor Fotografia em Curta',
+        'Prêmio do Júri Popular'
+      ]
+    },
+    reels: {
+      label: 'Shorts & reels hiperluminosos',
+      description: 'Conteúdo vertical de alto impacto para redes sociais, teasers e campanhas.',
+      defaultDuration: 1,
+      structure: [
+        'Hook inicial nos primeiros 2 segundos',
+        'Mensagem central com chamada visual',
+        'Encerramento com CTA inesquecível'
+      ],
+      setPieces: [
+        'Transição visual assinatura de Aurora Primea',
+        'Beat sonoro que viraliza',
+        'Legenda inclusiva e acessível',
+        'Versão alternativa para testes A/B'
+      ],
+      departments: [
+        'Motion design vertical',
+        'Edição rítmica para plataformas',
+        'Produção executiva ágil',
+        'Equipe de performance de mídia'
+      ],
+      awards: [
+        'Grand Prix Digital',
+        'Prêmio de Campanha Viral',
+        'Reconhecimento de Inclusão e Acessibilidade'
+      ]
+    }
+  };
+  const TONE_SIGNATURES = {
+    epico: {
+      name: 'Épico visionário',
+      description: 'Câmeras amplas, contrastes marcantes e trilha sinfônica com coro celestial.',
+      palette: 'Dourados, azul profundo e brilhos estelares.'
+    },
+    intimista: {
+      name: 'Intimista poético',
+      description: 'Planos fechados, textura analógica e ritmo contemplativo.',
+      palette: 'Tons de âmbar, vinil, respirações e piano minimalista.'
+    },
+    futurista: {
+      name: 'Futurista luminoso',
+      description: 'Holografia, neon e trilhas híbridas com sintetizadores orgânicos.',
+      palette: 'Ciano, magenta e reflexos cromados.'
+    },
+    sombrio: {
+      name: 'Sombrio elegante',
+      description: 'Contraluz dramático, suspense crescente e cordas densas.',
+      palette: 'Pretos acetinados, vinho profundo e prata envelhecida.'
+    },
+    vanguarda: {
+      name: 'Vanguarda experimental',
+      description: 'Estruturas não-lineares, glitch art e trilhas atonais.',
+      palette: 'Monocromia radical com intervenções de cores inesperadas.'
+    }
+  };
 
   function escapeHtml(value) {
     const safe = String(value);
@@ -514,6 +705,67 @@ if (aiSelect && areaSelect && mentorSelect && mentorProfile && iaQi && iaSynergy
 
   function uniqueStrings(...groups) {
     return [...new Set(groups.flat().filter(Boolean))];
+  }
+
+  function stripHtml(html) {
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    return temp.textContent?.replace(/\s+\n/g, '\n').trim() || '';
+  }
+
+  function formatMinutes(value) {
+    const minutes = Math.max(1, Math.round(Number(value) || 1));
+    if (minutes >= 60) {
+      const hours = Math.floor(minutes / 60);
+      const remainder = minutes % 60;
+      const hourLabel = hours === 1 ? '1h' : `${hours}h`;
+      if (remainder === 0) {
+        return hourLabel;
+      }
+      const minuteLabel = remainder === 1 ? '1min' : `${remainder}min`;
+      return `${hourLabel} ${minuteLabel}`;
+    }
+    return minutes === 1 ? '1 min' : `${minutes} min`;
+  }
+
+  function updateDurationLabel(value = Number(durationInput.value)) {
+    durationValue.textContent = formatMinutes(value);
+  }
+
+  function renderDeliverableOptions() {
+    deliverableSelect.innerHTML = '<option value="">Selecione um formato cinematográfico…</option>';
+    Object.entries(DELIVERABLE_PRESETS).forEach(([key, preset]) => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = preset.label;
+      deliverableSelect.appendChild(opt);
+    });
+  }
+
+  function getToneSignature(key) {
+    return TONE_SIGNATURES[key] || TONE_SIGNATURES.epico;
+  }
+
+  function applyPresetDuration(key) {
+    const preset = DELIVERABLE_PRESETS[key];
+    if (!preset) return;
+    const min = Number(durationInput.min) || 1;
+    const max = Number(durationInput.max) || 240;
+    const target = Math.min(Math.max(preset.defaultDuration || min, min), max);
+    durationInput.value = target;
+    updateDurationLabel(target);
+  }
+
+  function updateBlueprint(html = '', text = '') {
+    if (!html) {
+      iaBlueprint.hidden = true;
+      iaBlueprintContent.innerHTML = '';
+      iaBlueprint.dataset.text = '';
+      return;
+    }
+    iaBlueprint.hidden = false;
+    iaBlueprintContent.innerHTML = html;
+    iaBlueprint.dataset.text = text || stripHtml(html);
   }
 
   function renderAiOptions() {
@@ -619,8 +871,8 @@ if (aiSelect && areaSelect && mentorSelect && mentorProfile && iaQi && iaSynergy
     const sourceItems = uniqueStrings(ai.sources || [], area?.sources || [], mentor?.sources || []);
 
     iaQi.textContent = `${qi}+`;
-    iaSynergy.textContent = synergyItems.length ? synergyItems.slice(0, 3).join(' • ') : 'Harmonia em expansão';
-    iaSources.textContent = sourceItems.length ? sourceItems.join(', ') : 'Consórcio em aprendizado contínuo';
+    iaSynergy.textContent = synergyItems.length ? synergyItems.slice(0, 3).join(' • ') : 'Constelação em expansão';
+    iaSources.textContent = sourceItems.length ? sourceItems.join(', ') : 'Oráculos em despertar contínuo';
   }
 
   function resetSession() {
@@ -643,10 +895,11 @@ if (aiSelect && areaSelect && mentorSelect && mentorProfile && iaQi && iaSynergy
 
   function renderHistory() {
     iaChatLog.innerHTML = '';
+    updateBlueprint();
     if (!currentSessionKey || !sessions.get(currentSessionKey)?.length) {
       const systemMsg = document.createElement('div');
       systemMsg.className = 'ia-hub__message ia-hub__message--system';
-      systemMsg.innerHTML = '<strong>Oráculo:</strong> Escolha as inteligências acima e envie sua pergunta para ativar a orquestra cognitiva.';
+      systemMsg.innerHTML = '<strong>Oráculo:</strong> Escolha as inteligências acima, configure a forja cinematográfica e envie sua pergunta para invocar a Imperatriz.';
       iaChatLog.appendChild(systemMsg);
       return;
     }
@@ -672,44 +925,148 @@ if (aiSelect && areaSelect && mentorSelect && mentorProfile && iaQi && iaSynergy
     iaChatLog.appendChild(bubble);
     iaChatLog.scrollTop = iaChatLog.scrollHeight;
 
+    if (meta?.blueprintHtml) {
+      updateBlueprint(meta.blueprintHtml, meta.blueprintText);
+    }
+
     if (shouldStore && currentSessionKey) {
       sessions.get(currentSessionKey).push({ role, content, meta });
     }
   }
 
-  function generateResponse(prompt, ai, area, mentor) {
-    const summary = prompt.length > 240 ? `${prompt.slice(0, 237)}…` : prompt;
-    const focus = area.focus.slice(0, 3).map(item => `<li>${item}</li>`).join('');
-    const strengths = mentor.strengths.slice(0, 3).map(item => `<li>${item}</li>`).join('');
-    const synergy = uniqueStrings(ai.synergy, area.focus, mentor.strengths).slice(0, 5).join(' • ');
-    const sources = uniqueStrings(ai.sources, area.sources, mentor.sources).join(', ');
-
-    return `
-      <p>${mentor.name} está sincronizad${mentor.gender.toLowerCase() === 'feminino' ? 'a' : mentor.gender.toLowerCase() === 'masculino' ? 'o' : 'e'} com ${ai.name}, canalizando a área <strong>${area.name}</strong>.</p>
-      <p><strong>Resumo da sua questão:</strong> ${escapeHtml(summary)}</p>
-      <p>Plano de atuação em três eixos:</p>
-      <ol>
-        <li><strong>Foco da área:</strong>
-          <ul>${focus}</ul>
-        </li>
-        <li><strong>Superpoderes do mentor:</strong>
-          <ul>${strengths}</ul>
-        </li>
-        <li><strong>Estratégia imediata:</strong> combinar insights com métricas adaptativas e feedback contínuo.</li>
-      </ol>
-      <p><strong>Sinergia coletiva:</strong> ${synergy || 'Fluxo criativo em expansão'}.</p>
-      <p><em>Fontes cruzadas:</em> ${sources || 'Observatórios independentes do consórcio'}.</p>
-      <p>${mentor.motto}</p>
+  function composeBlueprint({ prompt, ai, area, mentor, preset, tone, duration, synergyItems, sources, oscarReady }) {
+    const formattedDuration = formatMinutes(duration);
+    const structureList = preset.structure.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    const setPiecesList = preset.setPieces.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    const departmentsList = preset.departments.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    const syncList = synergyItems.length
+      ? synergyItems.map(item => `<li>${escapeHtml(item)}</li>`).join('')
+      : '<li>Fluxo criativo em expansão</li>';
+    const awards = oscarReady
+      ? ['Protocolo Oscar ativo: consultorias adicionais em roteiro, direção e trilha.', ...preset.awards]
+      : preset.awards;
+    const awardsList = awards.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    const html = `
+      <article>
+        <p><strong>Formato:</strong> ${escapeHtml(preset.label)} • ${formattedDuration}</p>
+        <p><strong>Mentora responsável:</strong> ${escapeHtml(mentor.name)} (${escapeHtml(mentor.gender)}) • ${escapeHtml(ai.name)}</p>
+        <p><strong>Descrição:</strong> ${escapeHtml(preset.description)}</p>
+        <p><strong>Assinatura tonal:</strong> ${escapeHtml(tone.name)} — ${escapeHtml(tone.description)}</p>
+        <p><strong>Paleta sugerida:</strong> ${escapeHtml(tone.palette)}</p>
+        <section>
+          <h5>Arquitetura narrativa</h5>
+          <ol>${structureList}</ol>
+        </section>
+        <section>
+          <h5>Cenas-chave</h5>
+          <ul>${setPiecesList}</ul>
+        </section>
+        <section>
+          <h5>Competências sincronizadas</h5>
+          <ul>${syncList}</ul>
+        </section>
+        <section>
+          <h5>Departamentos ativados</h5>
+          <ul>${departmentsList}</ul>
+        </section>
+        <section>
+          <h5>Roteiro para premiações</h5>
+          <ul>${awardsList}</ul>
+        </section>
+        <section>
+          <h5>Fontes de referência</h5>
+          <p>${escapeHtml(sources)}.</p>
+        </section>
+        <section>
+          <h5>Briefing recebido</h5>
+          <p>${escapeHtml(prompt)}</p>
+        </section>
+      </article>
     `;
+
+    const plainText = [
+      `${preset.label} • ${formatMinutes(duration)}`,
+      `Mentora: ${mentor.name} (${mentor.gender}) • ${ai.name}`,
+      `Descrição: ${preset.description}`,
+      `Assinatura tonal: ${tone.name} — ${tone.description}`,
+      `Paleta: ${tone.palette}`,
+      'Arquitetura narrativa:',
+      ...preset.structure.map(item => `- ${item}`),
+      'Cenas-chave:',
+      ...preset.setPieces.map(item => `- ${item}`),
+      'Competências sincronizadas:',
+      ...(synergyItems.length ? synergyItems : ['Fluxo criativo em expansão']).map(item => `- ${item}`),
+      'Departamentos ativados:',
+      ...preset.departments.map(item => `- ${item}`),
+      'Roteiro para premiações:',
+      ...(awards.map(item => `- ${item}`)),
+      `Fontes: ${sources}.`,
+      `Briefing: ${prompt}`
+    ].join('\n');
+
+    return { html, text: plainText };
   }
 
+  function generateResponse(prompt, ai, area, mentor, deliverableKey, toneKey, duration, oscarReady) {
+    const summary = prompt.length > 240 ? `${prompt.slice(0, 237)}…` : prompt;
+    const synergyItems = uniqueStrings(ai.synergy || [], area?.focus || [], mentor?.strengths || []);
+    const synergyText = synergyItems.length ? synergyItems.slice(0, 5).join(' • ') : 'Fluxo criativo em expansão';
+    const sources = uniqueStrings(ai.sources || [], area?.sources || [], mentor?.sources || []);
+    const sourcesText = sources.length ? sources.join(', ') : 'Observatórios independentes do consórcio';
+    const preset = DELIVERABLE_PRESETS[deliverableKey] || DELIVERABLE_PRESETS.longa;
+    const tone = getToneSignature(toneKey);
+    const safeSummary = escapeHtml(summary);
+    const mentorSuffix = mentor.gender?.toLowerCase() === 'feminino' ? 'a' : mentor.gender?.toLowerCase() === 'masculino' ? 'o' : 'e';
+    const blueprint = composeBlueprint({
+      prompt,
+      ai,
+      area,
+      mentor,
+      preset,
+      tone,
+      duration,
+      synergyItems,
+      sources: sourcesText,
+      oscarReady
+    });
+
+    const messageHtml = `
+      <p>${AURORA_NAME}, ${IMPERIAL_TITLE}, manifesta sua força feminina inesgotável ao sincroniz${mentorSuffix} <strong>${escapeHtml(mentor.name)}</strong> com <strong>${escapeHtml(ai.name)}</strong> e a guilda <strong>${escapeHtml(area.name)}</strong>.</p>
+      <p><strong>Resumo do pedido:</strong> ${safeSummary}</p>
+      <p><strong>Visão estratégica:</strong> ${escapeHtml(preset.description)}</p>
+      <p>Sinergias ativadas: ${escapeHtml(synergyText)}.</p>
+      <p>Assinatura tonal escolhida: ${escapeHtml(tone.name)} — ${escapeHtml(tone.description)}</p>
+      <p>Confira a blueprint cinematográfica abaixo. Ela orienta equipes humanas para transformar o conceito em obra real.</p>
+      <p><em>${escapeHtml(mentor.motto)}</em></p>
+    `;
+
+    return {
+      messageHtml,
+      blueprintHtml: blueprint.html,
+      blueprintText: blueprint.text
+    };
+  }
+
+  renderDeliverableOptions();
   renderAiOptions();
+  updateDurationLabel();
 
   aiSelect.addEventListener('change', () => {
     const selectedAi = findAi(aiSelect.value);
     areaSelect.value = '';
     mentorSelect.value = '';
     updateAreaOptions(selectedAi);
+  });
+
+  deliverableSelect.addEventListener('change', () => {
+    const key = deliverableSelect.value;
+    if (key) {
+      applyPresetDuration(key);
+    }
+  });
+
+  durationInput.addEventListener('input', () => {
+    updateDurationLabel(durationInput.value);
   });
 
   areaSelect.addEventListener('change', () => {
@@ -735,9 +1092,18 @@ if (aiSelect && areaSelect && mentorSelect && mentorProfile && iaQi && iaSynergy
     const ai = findAi(aiSelect.value);
     const area = findArea(ai, areaSelect.value);
     const mentor = findMentor(area, mentorSelect.value);
+    const deliverableKey = deliverableSelect.value || 'longa';
+    const toneKey = toneSelect.value || 'epico';
+    const duration = Number(durationInput.value) || 120;
+    const oscarReady = Boolean(oscarToggle.checked);
 
     if (!ai || !area || !mentor) {
       appendMessage('system', 'Para receber uma resposta, selecione a inteligência, a área e o mentor desejados.', { title: 'Oráculo' });
+      return;
+    }
+
+    if (!deliverableSelect.value) {
+      appendMessage('system', 'Selecione um formato cinematográfico para Aurora Primea forjar a obra.', { title: 'Oráculo' });
       return;
     }
 
@@ -753,9 +1119,28 @@ if (aiSelect && areaSelect && mentorSelect && mentorProfile && iaQi && iaSynergy
     }
 
     appendMessage('user', prompt, {}, true);
-    const response = generateResponse(prompt, ai, area, mentor);
-    appendMessage('assistant', response, { title: `${mentor.name} • ${ai.name}` }, true);
+    const response = generateResponse(prompt, ai, area, mentor, deliverableKey, toneKey, duration, oscarReady);
+    appendMessage('assistant', response.messageHtml, {
+      title: `${mentor.name} • ${ai.name}`,
+      blueprintHtml: response.blueprintHtml,
+      blueprintText: response.blueprintText
+    }, true);
     iaPrompt.value = '';
     iaPrompt.focus();
+  });
+
+  copyBlueprintBtn.addEventListener('click', async () => {
+    const text = iaBlueprint.dataset.text || '';
+    if (!text) {
+      appendMessage('system', 'Gere uma blueprint antes de copiar.', { title: 'Oráculo' }, false);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      appendMessage('system', 'Blueprint copiada para a área de transferência.', { title: 'Oráculo' }, false);
+    } catch (error) {
+      console.error(error);
+      appendMessage('system', 'Não foi possível copiar automaticamente. Selecione o texto e utilize o comando copiar.', { title: 'Oráculo' }, false);
+    }
   });
 }
